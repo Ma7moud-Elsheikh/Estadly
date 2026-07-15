@@ -1,0 +1,13 @@
+/**
+ * ESTADLY design tokens — imported from app/globals.css
+ * Keeps scalability for shared design system / dark mode variants later.
+ */
+:root {
+    --estadly-ocean-deep: #053747;
+    --estadly-ocean: #0c5f73;
+    --estadly-turquoise: #2ec4c2;
+    --estadly-seafoam: #9ee5e4;
+    --estadly-sand: #f3eadf;
+    --estadly-shell: #fffaf5;
+    --estadly-wave: rgba(255, 255, 255, 0.14);
+}
