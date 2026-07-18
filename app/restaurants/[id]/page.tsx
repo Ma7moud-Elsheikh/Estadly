@@ -134,9 +134,9 @@ export default async function RestaurantDetailPage({ params }: PageProps) {
                         sizes="100vw"
                         className="object-cover"
                     />
-                  <div className="pointer-events-none absolute inset-0 bg-black/35" />
+                    <div className="pointer-events-none absolute inset-0 bg-black/35" />
 
-<div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/90 via-black/35 to-black/20" />
+                    <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/90 via-black/35 to-black/20" />
 
                     <div className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-10 text-shell md:flex-row md:items-end md:justify-between md:px-6">
                         <div data-estadly-fade-left>

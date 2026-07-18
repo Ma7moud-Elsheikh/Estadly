@@ -1,6 +1,6 @@
 'use client';
 
-import {  useDeferredValue, useMemo, useTransition, type FormEvent } from 'react';
+import {  Suspense, useDeferredValue, useMemo, useTransition, type FormEvent } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { RestaurantCard } from '@/components/RestaurantCard';
 import {
@@ -255,5 +255,9 @@ function RestaurantsExplorerInner() {
 }
 
 export function RestaurantsExplorer() {
-    return <RestaurantsExplorerInner />;
+    return (
+        <Suspense fallback={null}>
+            <RestaurantsExplorerInner />
+        </Suspense>
+    );
 }

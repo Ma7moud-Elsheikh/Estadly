@@ -3,7 +3,7 @@
 import type { GalleryImage } from '@/data/restaurants';
 import gsap from 'gsap';
 import Image from 'next/image';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Tab = 'all' | 'place' | 'dish' | 'menu';
 
@@ -22,11 +22,19 @@ type Props = {
 export function RestaurantGallery({ images, restaurantName }: Props) {
     const [activeTab, setActiveTab] = useState<Tab>('all');
     const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
+    const isMountedRef = useRef(false);
     const gridRef = useRef<HTMLDivElement>(null);
     const tabsRef = useRef<HTMLDivElement>(null);
     const indicatorRef = useRef<HTMLSpanElement>(null);
     const lightboxRef = useRef<HTMLDivElement>(null);
     const lightboxImgRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        isMountedRef.current = true;
+        return () => {
+            isMountedRef.current = false;
+        };
+    }, []);
 
     const filtered =
         activeTab === 'all' ? images : images.filter((img) => img.category === activeTab);
@@ -62,7 +70,7 @@ export function RestaurantGallery({ images, restaurantName }: Props) {
     }
 
     /* ── Grid items animate on tab change ── */
-    useLayoutEffect(() => {
+    useEffect(() => {
         const grid = gridRef.current;
         if (!grid) return;
 
@@ -86,10 +94,10 @@ export function RestaurantGallery({ images, restaurantName }: Props) {
     }, [activeTab]);
 
     /* ── Init tab indicator position ── */
-    useLayoutEffect(() => {
+    useEffect(() => {
         const tabsEl = tabsRef.current;
         const indicator = indicatorRef.current;
-        if (!tabsEl || !indicator) return;
+        if (!tabsEl || !indicator || !isMountedRef.current) return;
 
         const firstBtn = tabsEl.querySelector<HTMLButtonElement>('[data-tab="all"]');
         if (!firstBtn) return;
@@ -137,7 +145,7 @@ export function RestaurantGallery({ images, restaurantName }: Props) {
     }
 
     /* ── Keyboard close ── */
-    useLayoutEffect(() => {
+    useEffect(() => {
         function onKey(e: KeyboardEvent) {
             if (e.key === 'Escape' && lightbox) closeLightbox();
         }

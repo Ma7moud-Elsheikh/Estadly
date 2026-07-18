@@ -3,9 +3,12 @@
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useEffect, useState } from 'react';
 import { RestaurantCard } from '@/components/RestaurantCard';
 import { restaurants } from '@/data/restaurants';
+
+/* Prevent GSAP from running during hydration */
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,8 +18,15 @@ export function FeaturedSection() {
     const sectionRef = useRef<HTMLElement>(null);
     const headerRef = useRef<HTMLDivElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
+    const mountedRef = useRef(false);
 
-    useLayoutEffect(() => {
+    /* Ensure GSAP only runs after hydration is complete */
+    useEffect(() => {
+        mountedRef.current = true;
+    }, []);
+
+    useIsomorphicLayoutEffect(() => {
+        if (!mountedRef.current) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!sectionRef.current) return;
 

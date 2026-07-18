@@ -4,8 +4,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useEffect, useState } from 'react';
 import { buildEstadlyWhatsAppUrl } from '@/lib/whatsapp';
+
+/* Prevent GSAP from running during hydration */
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,8 +25,15 @@ export function Footer() {
     const col1Ref = useRef<HTMLDivElement>(null);
     const col2Ref = useRef<HTMLDivElement>(null);
     const bottomRef = useRef<HTMLDivElement>(null);
+    const mountedRef = useRef(false);
 
-    useLayoutEffect(() => {
+    /* Ensure GSAP only runs after hydration is complete */
+    useEffect(() => {
+        mountedRef.current = true;
+    }, []);
+
+    useIsomorphicLayoutEffect(() => {
+        if (!mountedRef.current) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!footerRef.current) return;
 
@@ -81,7 +91,7 @@ export function Footer() {
                     >
                         <div className="relative size-16 overflow-hidden rounded-xl transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
                             <Image
-                                src="/images/logo/logo.png"
+                                src="/images/logo/newLogo-v1.png"
                                 alt="ESTADLY Logo"
                                 fill
                                 className="object-contain"

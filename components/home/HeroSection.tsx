@@ -5,8 +5,11 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useEffect, useState } from 'react';
 import { buildEstadlyWhatsAppUrl } from '@/lib/whatsapp';
+
+/* Prevent GSAP from running during hydration */
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -18,8 +21,15 @@ export function HeroSection({ bannerSrc }: { bannerSrc: string }) {
     const labelRef = useRef<HTMLParagraphElement>(null);
     const ctaRef = useRef<HTMLDivElement>(null);
     const asideRef = useRef<HTMLElement>(null);
+    const mountedRef = useRef(false);
 
-    useLayoutEffect(() => {
+    /* Ensure GSAP only runs after hydration is complete */
+    useEffect(() => {
+        mountedRef.current = true;
+    }, []);
+
+    useIsomorphicLayoutEffect(() => {
+        if (!mountedRef.current) return;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const section = sectionRef.current;
         const layer = parallaxRef.current;

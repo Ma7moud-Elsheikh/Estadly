@@ -23,11 +23,19 @@ const prefersReducedMotion = () =>
 export function MotionProvider({ children }: Props) {
     const scope = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
+    const isMountedRef = useRef(false);
+
+    useEffect(() => {
+        isMountedRef.current = true;
+        return () => {
+            isMountedRef.current = false;
+        };
+    }, []);
 
     /* -------------------- Lenis -------------------- */
 
     useEffect(() => {
-        if (prefersReducedMotion()) return;
+        if (!isMountedRef.current || prefersReducedMotion()) return;
 
         const lenis = new Lenis({
             autoRaf: true,
@@ -48,7 +56,7 @@ export function MotionProvider({ children }: Props) {
 
     useGSAP(
         () => {
-            if (prefersReducedMotion()) return;
+            if (!isMountedRef.current || prefersReducedMotion()) return;
 
             const root = scope.current;
             if (!root) return;

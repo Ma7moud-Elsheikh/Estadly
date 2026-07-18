@@ -4,8 +4,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { type FormEvent, type SVGProps, useEffect, useId, useRef, useState } from 'react';
+import { type FormEvent, type SVGProps, useEffect, useId, useRef, useState, useLayoutEffect } from 'react';
 import { buildEstadlyWhatsAppUrl } from '@/lib/whatsapp';
+
+/* Prevent GSAP from running during hydration */
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 const NAV_LINKS = [
     { href: '/', label: 'Home' },
