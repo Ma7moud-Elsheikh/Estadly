@@ -24,7 +24,7 @@ export function HeroSection({ bannerSrc }: { bannerSrc: string }) {
     const mountedRef = useRef(false);
 
     /* Ensure GSAP only runs after hydration is complete */
-    useEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         mountedRef.current = true;
     }, []);
 
